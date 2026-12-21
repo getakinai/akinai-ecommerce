@@ -83,7 +83,11 @@ test.group('Customer account: orders', (group) => {
 
     response.assertStatus(200)
     assert.lengthOf(response.body().data, 1)
-    assert.equal(response.body().metadata.lastPage, 2)
+    assert.containsSubset(response.body().metadata, {
+      lastPage: 2,
+      currentPage: 2,
+      pageName: 'page',
+    })
   })
 
   test('rejects an invalid perPage', async ({ client }) => {

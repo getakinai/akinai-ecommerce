@@ -402,6 +402,9 @@ test.group('ProductService', (group) => {
     const page = await productService.paginate({ q: 'beanie' })
     const [row] = page.all()
 
+    assert.exists(row)
+    assert.equal(row.title, 'Beanie')
+    assert.equal(page.getMeta().pageName, 'page')
     assert.equal(Number(row.$extras.variants_count), 2)
     assert.equal(Number(row.$extras.available_total), 4)
     assert.equal(Number(row.$extras.price_min), 10)

@@ -47,17 +47,19 @@ jobs:
     name: Dependency audit
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Avoid Node dual-stack stalls that surface as Yarn "Timeout awaiting 'socket'".
+    # GITHUB_ENV cannot set NODE_OPTIONS.
+    env:
+      NODE_OPTIONS: --no-network-family-autoselection
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: Use vendored Yarn
         run: echo "${GITHUB_WORKSPACE}/scripts" >> "$GITHUB_PATH"
-      - name: Tune Node networking for Yarn
-        run: echo "NODE_OPTIONS=--no-network-family-autoselection${NODE_OPTIONS:+ $NODE_OPTIONS}" >> "$GITHUB_ENV"
       - name: Cache Yarn downloads
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -80,7 +82,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
           allow-ghsas: GHSA-vfj7-8cjw-p6xm
@@ -89,6 +91,8 @@ jobs:
     name: Typecheck
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      NODE_OPTIONS: --no-network-family-autoselection
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -112,6 +116,8 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      NODE_OPTIONS: --no-network-family-autoselection
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -126,6 +132,7 @@ jobs:
     # Apt PostgreSQL on the runner — avoids Docker Hub / ECR pull rate limits
     # ("toomanyrequests"). Redis is unused in tests (LIMITER_STORE=memory).
     env:
+      NODE_OPTIONS: --no-network-family-autoselection
       # Override .env.test (which targets local Docker on 5433).
       DB_HOST: 127.0.0.1
       DB_PORT: 5432
