@@ -92,7 +92,7 @@
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "youch": "^4.1.1"
   },
   "dependencies": {
@@ -137,7 +137,7 @@
     "csv-parse": "^7.0.3",
     "date-fns": "^4.4.0",
     "dayjs": "^1.11.23",
-    "dompurify": "^3",
+    "dompurify": "^3.5",
     "edge.js": "^6.5.3",
     "embla-carousel-react": "^8.6.0",
     "fflate": "^0.8.4",
