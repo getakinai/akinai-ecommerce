@@ -1,6 +1,22 @@
 import { HttpContext } from '@adonisjs/core/http'
 import { BaseSerializer } from '@adonisjs/core/transformers'
-import { type SimplePaginatorMetaKeys } from '@adonisjs/lucid/types/querybuilder'
+
+/**
+ * Lucid `getMeta()` payload. Adonis types this as `LucidPaginatorMetaData`;
+ * `pageName` was added in Lucid 22.5 and is optional on older paginators.
+ */
+type LucidPaginationMeta = {
+  total: number
+  perPage: number
+  currentPage: number
+  lastPage: number
+  firstPage: number
+  pageName?: string
+  firstPageUrl: string
+  lastPageUrl: string
+  nextPageUrl: string | null
+  previousPageUrl: string | null
+}
 
 /**
  * Storefront catalog lists page with opaque cursors instead of page
@@ -21,7 +37,7 @@ function isCursorPaginatorMetaData(metaData: unknown): metaData is CursorPaginat
  */
 class ApiSerializer extends BaseSerializer<{
   Wrap: 'data'
-  PaginationMetaData: SimplePaginatorMetaKeys | CursorPaginatorMetaKeys
+  PaginationMetaData: LucidPaginationMeta | CursorPaginatorMetaKeys
 }> {
   /**
    * Wraps all serialized data under this key in the response object.
@@ -36,7 +52,7 @@ class ApiSerializer extends BaseSerializer<{
    *
    * @throws Error if metadata matches neither structure
    */
-  definePaginationMetaData(metaData: unknown): SimplePaginatorMetaKeys | CursorPaginatorMetaKeys {
+  definePaginationMetaData(metaData: unknown): LucidPaginationMeta | CursorPaginatorMetaKeys {
     if (this.isLucidPaginatorMetaData(metaData) || isCursorPaginatorMetaData(metaData)) {
       return metaData
     }

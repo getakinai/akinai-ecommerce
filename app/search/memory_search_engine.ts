@@ -80,7 +80,7 @@ export class MemorySearchEngine extends MagnifyEngine {
     const start = (page - 1) * perPage
     const pageHits = results.hits.slice(start, start + perPage)
     const rows = await this.map(builder, { hits: pageHits, found: pageHits.length })
-    return new SimplePaginator(results.found, perPage, page, ...rows)
+    return new SimplePaginator(results.found, perPage, page, 'page', ...rows)
   }
 
   #matchesFilters(builder: Builder, doc: Document) {

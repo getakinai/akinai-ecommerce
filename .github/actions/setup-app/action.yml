@@ -4,18 +4,13 @@ description: Installs Node and dependencies (with a node_modules cache), prepare
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version-file: .nvmrc
 
     - name: Use vendored Yarn
       shell: bash
       run: echo "${GITHUB_WORKSPACE}/scripts" >> "$GITHUB_PATH"
-
-    # Avoid Node dual-stack stalls that surface as Yarn "Timeout awaiting 'socket'".
-    - name: Tune Node networking for Yarn
-      shell: bash
-      run: echo "NODE_OPTIONS=--no-network-family-autoselection${NODE_OPTIONS:+ $NODE_OPTIONS}" >> "$GITHUB_ENV"
 
     # Yarn's global package cache (separate from node_modules). Speeds installs and
     # reduces registry timeouts for large optional platform packages.
@@ -42,6 +37,10 @@ runs:
     - name: Install dependencies
       if: steps.node-modules.outputs.cache-hit != 'true'
       shell: bash
+      # Avoid Node dual-stack stalls that surface as Yarn "Timeout awaiting 'socket'".
+      # GITHUB_ENV cannot set NODE_OPTIONS.
+      env:
+        NODE_OPTIONS: --no-network-family-autoselection
       run: |
         set -eo pipefail
         HUSKY=0 yarn install --immutable 2>&1 | tee /tmp/yarn-install.log
@@ -56,14 +55,20 @@ runs:
     - name: Sync Yarn install state after cache restore
       if: steps.node-modules.outputs.cache-hit == 'true'
       shell: bash
+      env:
+        NODE_OPTIONS: --no-network-family-autoselection
       run: HUSKY=0 yarn install --immutable
 
     - name: Prepare .env
       shell: bash
+      env:
+        NODE_OPTIONS: --no-network-family-autoselection
       run: |
         cp .env.example .env
         node ace generate:key
 
     - name: Codegen
       shell: bash
+      env:
+        NODE_OPTIONS: --no-network-family-autoselection
       run: node ace codegen

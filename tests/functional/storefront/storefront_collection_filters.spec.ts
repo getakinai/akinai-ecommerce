@@ -227,6 +227,7 @@ test.group('Storefront collection filters: products list', (group) => {
       ['Hoodie', 'Tee']
     )
     assert.equal(response.body().metadata.total, 2)
+    assert.property(response.body().metadata, 'nextCursor')
   })
 
   test('rejects invalid filter values', async ({ client }) => {

@@ -356,7 +356,11 @@ test.group('Staff products: list and view', (group) => {
     assert.equal(row.availableTotal, 0)
     assert.equal(row.priceMin, 25)
     assert.equal(row.priceMax, 25)
-    assert.equal(response.body().metadata.total, 1)
+    assert.containsSubset(response.body().metadata, {
+      total: 1,
+      currentPage: 1,
+      pageName: 'page',
+    })
   })
 
   test('filters by status and searches by title', async ({ client, assert }) => {
@@ -389,6 +393,7 @@ test.group('Staff products: list and view', (group) => {
       search.body().data.map((row: { title: string }) => row.title),
       ['Classic T-Shirt']
     )
+    assert.equal(search.body().metadata.total, 1)
   })
 
   test('rejects an unknown status filter', async ({ client }) => {
