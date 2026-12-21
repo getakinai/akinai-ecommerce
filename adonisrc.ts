@@ -36,6 +36,7 @@ export default defineConfig({
     () => import('@foadonis/shopkeeper/commands'),
     () => import('@foadonis/magnify/commands'),
     () => import('@adonisjs/mail/commands'),
+    () => import('@foadonis/crypt/commands')
   ],
 
   /*
