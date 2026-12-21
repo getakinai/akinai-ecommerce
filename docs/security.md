@@ -181,6 +181,7 @@ Give `themes.upload` and `themes.edit` only to staff you would trust with the se
 
 - **Secrets:**
   - Secrets live in environment variables declared in `start/env.ts` and `.env.example`, never in code.
+  - Optional: store env secrets as `encrypted:…` values with [@foadonis/crypt](crypt.md); the private key stays in `.env.keys` or `CRYPT_PRIVATE_KEY`.
   - Secrets at rest use `encryption.encrypt(value, { purpose })`.
   - One-time codes and recovery codes are hashed and compared with `timingSafeEqual`.
 - **Log redaction:** `config/logger.ts` redacts the keys in `SENSITIVE_KEYS` (passwords, tokens, cookies, `x-xsrf-token`, `x-catalog-token`, MFA fields and others). Add any new sensitive key there.

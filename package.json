@@ -30,6 +30,8 @@
     "docker:down": "docker compose -f .infra/docker-compose.yml --env-file .env down --remove-orphans",
     "docker:logs": "docker compose -f .infra/docker-compose.yml --env-file .env logs -f",
     "docker:ps": "docker compose -f .infra/docker-compose.yml --env-file .env ps",
+    "env:encrypt-all": "node ace env:encrypt-all",
+    "env:decrypt-all": "node ace env:decrypt-all",
     "prepare": "husky"
   },
   "imports": {
@@ -121,6 +123,7 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@foadonis/crypt": "^1.0.1",
     "@foadonis/magnify": "^0.3.2",
     "@foadonis/maintenance": "^0.1.2",
     "@foadonis/shopkeeper": "^1.0.1",

@@ -11,6 +11,7 @@
 
 import { Env } from '@adonisjs/core/env'
 import { missingS3Settings } from '#utils/drive_disk_rules'
+import '@foadonis/crypt/register';
 
 const env = await Env.create(new URL('../', import.meta.url), {
   // Node

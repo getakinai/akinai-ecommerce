@@ -1,8 +1,9 @@
 /* eslint-disable prettier/prettier */
 /// <reference path="../manifest.d.ts" />
 
-import type { ExtractBody, ExtractErrorResponse, ExtractQuery, ExtractQueryForGet, ExtractResponse } from '@tuyau/core/types'
+import type { ExtractBody, ExtractErrorResponse, ExtractQuery, ExtractQueryForGet, ExtractRawResponse, ExtractResponse, Method, PathWithRegistry, PatternsByMethod, RouteWithRegistry } from '@tuyau/core/types'
 import type { InferInput, SimpleError } from '@vinejs/vine/types'
+import type { routes } from './index.ts'
 
 export type ParamValue = string | number | bigint | boolean
 
@@ -17,6 +18,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'home': {
@@ -29,6 +31,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_home_controller').default['handle']>>>
     }
   }
   'admin.session.create': {
@@ -41,6 +44,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_create_controller').default['handle']>>>
     }
   }
   'admin.session.store': {
@@ -53,6 +57,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_login_validator').adminLoginValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.session.mfa.store': {
@@ -65,6 +70,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_login_mfa_validator').adminLoginMfaValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_mfa_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_mfa_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_mfa_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.setup.create': {
@@ -77,6 +83,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_setup_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_setup_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_setup_create_controller').default['handle']>>>
     }
   }
   'admin.setup.view': {
@@ -89,6 +96,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_setup_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_setup_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_setup_view_controller').default['handle']>>>
     }
   }
   'admin.setup.store': {
@@ -101,6 +109,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_setup_store_validator').adminSetupStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_setup_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_setup_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_setup_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.session.delete': {
@@ -113,6 +122,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_session_delete_controller').default['handle']>>>
     }
   }
   'admin.me.view': {
@@ -125,6 +135,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_me_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_me_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_me_view_controller').default['handle']>>>
     }
   }
   'admin.account.home': {
@@ -137,6 +148,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_home_controller').default['handle']>>>
     }
   }
   'admin.account.profile.update': {
@@ -149,6 +161,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_account_profile_update_validator').adminAccountProfileUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_profile_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_profile_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_profile_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.account.security.view': {
@@ -161,6 +174,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_security_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_security_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_security_view_controller').default['handle']>>>
     }
   }
   'admin.account.mfa.setup.store': {
@@ -173,6 +187,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_mfa_setup_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_mfa_setup_store_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_mfa_setup_store_controller').default['handle']>>>
     }
   }
   'admin.account.mfa.store': {
@@ -185,6 +200,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_account_mfa_store_validator').adminAccountMfaStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_mfa_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_mfa_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_mfa_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.account.mfa.delete': {
@@ -197,6 +213,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_account_mfa_delete_validator').adminAccountMfaDeleteValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_mfa_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_mfa_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_mfa_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.account.password.update': {
@@ -209,6 +226,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_account_password_update_validator').adminAccountPasswordUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_password_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_password_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_account_password_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.home': {
@@ -221,6 +239,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.dashboard.home': {
@@ -233,6 +252,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_dashboard_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_dashboard_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_dashboard_home_controller').default['handle']>>>
     }
   }
   'admin.analytics.home': {
@@ -245,6 +265,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_analytics_query_validator').adminAnalyticsQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_home_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_home_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.analytics.view': {
@@ -257,6 +278,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_analytics_query_validator').adminAnalyticsQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.analytics.reports.home': {
@@ -269,6 +291,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_home_controller').default['handle']>>>
     }
   }
   'admin.analytics.reports.list': {
@@ -281,6 +304,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_list_controller').default['handle']>>>
     }
   }
   'admin.analytics.reports.show': {
@@ -293,6 +317,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_analytics_query_validator').adminAnalyticsQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_show_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_show_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.analytics.reports.view': {
@@ -305,6 +330,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_analytics_query_validator').adminAnalyticsQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.analytics.live.home': {
@@ -317,6 +343,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_live_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_live_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_live_home_controller').default['handle']>>>
     }
   }
   'admin.analytics.live.view': {
@@ -329,6 +356,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_live_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_live_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_live_view_controller').default['handle']>>>
     }
   }
   'admin.analytics.reports.export': {
@@ -341,6 +369,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_analytics_report_export_query_validator').adminAnalyticsReportExportQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_export_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_analytics_reports_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.users.home': {
@@ -353,6 +382,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_home_controller').default['handle']>>>
     }
   }
   'admin.users.list': {
@@ -365,6 +395,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_users_list_query_validator').adminUsersListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.users.roles': {
@@ -377,6 +408,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_roles_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_roles_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_roles_controller').default['handle']>>>
     }
   }
   'admin.users.show': {
@@ -389,6 +421,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_show_controller').default['handle']>>>
     }
   }
   'admin.users.view': {
@@ -401,6 +434,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_view_controller').default['handle']>>>
     }
   }
   'admin.users.activity.list': {
@@ -413,6 +447,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_user_activity_list_query_validator').adminUserActivityListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_user_activity_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_user_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_user_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.users.edit': {
@@ -425,6 +460,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_edit_controller').default['handle']>>>
     }
   }
   'admin.users.update': {
@@ -437,6 +473,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_user_update_validator').adminUserUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.users.create': {
@@ -449,6 +486,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_create_controller').default['handle']>>>
     }
   }
   'admin.users.store': {
@@ -461,6 +499,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_user_store_validator').adminUserStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_users_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.roles.home': {
@@ -473,6 +512,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_home_controller').default['handle']>>>
     }
   }
   'admin.roles.matrix': {
@@ -485,6 +525,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_matrix_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_matrix_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_matrix_controller').default['handle']>>>
     }
   }
   'admin.products.home': {
@@ -497,6 +538,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_home_controller').default['handle']>>>
     }
   }
   'admin.products.list': {
@@ -509,6 +551,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_products_list_query_validator').adminProductsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.facets': {
@@ -521,6 +564,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_facets_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_facets_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_facets_controller').default['handle']>>>
     }
   }
   'admin.products.markets.list': {
@@ -533,6 +577,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pricing_markets_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pricing_markets_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pricing_markets_list_controller').default['handle']>>>
     }
   }
   'admin.products.view': {
@@ -545,6 +590,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_view_controller').default['handle']>>>
     }
   }
   'admin.products.activity.list': {
@@ -557,6 +603,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_product_activity_list_query_validator').adminProductActivityListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_activity_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.variants.view': {
@@ -569,6 +616,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_product_variant_params_validator').adminProductVariantParamsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.reviews.list': {
@@ -581,6 +629,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_product_reviews_query_validator').adminProductReviewsQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_reviews_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_reviews_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_reviews_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.catalog': {
@@ -593,6 +642,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_catalog_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_catalog_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_catalog_controller').default['handle']>>>
     }
   }
   'admin.products.create': {
@@ -605,6 +655,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_create_controller').default['handle']>>>
     }
   }
   'admin.products.store': {
@@ -617,6 +668,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_store_validator').adminProductStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.edit': {
@@ -629,6 +681,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_edit_controller').default['handle']>>>
     }
   }
   'admin.products.update': {
@@ -641,6 +694,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_update_validator').adminProductUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.options.update': {
@@ -653,6 +707,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_options_update_validator').adminProductOptionsUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_options_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_options_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_options_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.variants.create': {
@@ -665,6 +720,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_product_variant_params_validator').adminProductVariantParamsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_create_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_create_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.variants.store': {
@@ -677,6 +733,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_variant_params_validator').adminProductVariantParamsValidator)>|InferInput<(typeof import('#validators/admin_product_variant_store_validator').adminProductVariantStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.variants.edit': {
@@ -689,6 +746,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_product_variant_params_validator').adminProductVariantParamsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_edit_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_edit_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.variants.update': {
@@ -701,6 +759,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_variant_params_validator').adminProductVariantParamsValidator)>|InferInput<(typeof import('#validators/admin_product_variant_update_validator').adminProductVariantUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.variants.delete': {
@@ -713,6 +772,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_variant_params_validator').adminProductVariantParamsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_variants_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.bulk.status.update': {
@@ -725,6 +785,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_status_validator').adminBulkStatusValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_bulk_status_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.reviews.update': {
@@ -737,6 +798,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_review_params_validator').adminProductReviewParamsValidator)>|InferInput<(typeof import('#validators/admin_product_review_update_validator').adminProductReviewUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_reviews_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_reviews_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_reviews_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.bulk.archive.update': {
@@ -749,6 +811,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.archive': {
@@ -761,6 +824,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_archive_controller').default['handle']>>>
     }
   }
   'admin.products.unarchive': {
@@ -773,6 +837,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_unarchive_controller').default['handle']>>>
     }
   }
   'admin.products.images.store': {
@@ -785,6 +850,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_image_store_validator').adminProductImageStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_images_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_images_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_images_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.import.sample': {
@@ -797,6 +863,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_import_sample_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_import_sample_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_import_sample_controller').default['handle']>>>
     }
   }
   'admin.products.import.store': {
@@ -809,6 +876,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_products_import_store_validator').adminProductsImportStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_import_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.products.export': {
@@ -821,6 +889,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_products_export_query_validator').adminProductsExportQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_export_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_products_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.home': {
@@ -833,6 +902,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_home_controller').default['handle']>>>
     }
   }
   'admin.collections.list': {
@@ -845,6 +915,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_collections_list_query_validator').adminCollectionsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.view': {
@@ -857,6 +928,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_view_controller').default['handle']>>>
     }
   }
   'admin.collections.products.list': {
@@ -869,6 +941,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_collection_products_query_validator').adminCollectionProductsQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.preview': {
@@ -881,6 +954,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_collection_preview_validator').adminCollectionPreviewValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_preview_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_preview_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_preview_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.create': {
@@ -893,6 +967,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_create_controller').default['handle']>>>
     }
   }
   'admin.collections.store': {
@@ -905,6 +980,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_collection_store_validator').adminCollectionStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.bulk.status.update': {
@@ -917,6 +993,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_status_validator').adminBulkStatusValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_bulk_status_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.edit': {
@@ -929,6 +1006,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_edit_controller').default['handle']>>>
     }
   }
   'admin.collections.update': {
@@ -941,6 +1019,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_collection_update_validator').adminCollectionUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.products.store': {
@@ -953,6 +1032,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_collection_products_store_validator').adminCollectionProductsStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.products.reorder': {
@@ -965,6 +1045,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_collection_products_reorder_validator').adminCollectionProductsReorderValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_reorder_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_reorder_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_reorder_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.products.delete': {
@@ -977,6 +1058,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_collection_product_params_validator').adminCollectionProductParamsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_products_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.bulk.archive.update': {
@@ -989,6 +1071,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.archive': {
@@ -1001,6 +1084,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_archive_controller').default['handle']>>>
     }
   }
   'admin.collections.unarchive': {
@@ -1013,6 +1097,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_unarchive_controller').default['handle']>>>
     }
   }
   'admin.collections.image.store': {
@@ -1025,6 +1110,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_collection_image_store_validator').adminCollectionImageStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_image_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_image_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_image_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.image.delete': {
@@ -1037,6 +1123,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_image_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_image_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collection_image_delete_controller').default['handle']>>>
     }
   }
   'admin.collections.import.sample': {
@@ -1049,6 +1136,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_import_sample_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_import_sample_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_import_sample_controller').default['handle']>>>
     }
   }
   'admin.collections.import.store': {
@@ -1061,6 +1149,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_csv_import_store_validator').adminCsvImportStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_import_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.collections.export': {
@@ -1073,6 +1162,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_collections_export_query_validator').adminCollectionsExportQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_export_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_collections_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.pages.home': {
@@ -1085,6 +1175,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_home_controller').default['handle']>>>
     }
   }
   'admin.pages.list': {
@@ -1097,6 +1188,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_pages_list_query_validator').adminPagesListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.pages.view': {
@@ -1109,6 +1201,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_view_controller').default['handle']>>>
     }
   }
   'admin.pages.create': {
@@ -1121,6 +1214,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_create_controller').default['handle']>>>
     }
   }
   'admin.pages.store': {
@@ -1133,6 +1227,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_page_store_validator').adminPageStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.pages.bulk.status.update': {
@@ -1145,6 +1240,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_status_validator').adminBulkStatusValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_bulk_status_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.pages.edit': {
@@ -1157,6 +1253,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_edit_controller').default['handle']>>>
     }
   }
   'admin.pages.update': {
@@ -1169,6 +1266,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_page_update_validator').adminPageUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.pages.bulk.archive.update': {
@@ -1181,6 +1279,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.pages.archive': {
@@ -1193,6 +1292,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_archive_controller').default['handle']>>>
     }
   }
   'admin.pages.unarchive': {
@@ -1205,6 +1305,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pages_unarchive_controller').default['handle']>>>
     }
   }
   'admin.products.variants.inventory.update': {
@@ -1217,6 +1318,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_variant_params_validator').adminProductVariantParamsValidator)>|InferInput<(typeof import('#validators/admin_inventory_levels_update_validator').adminInventoryLevelsUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_variant_inventory_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_variant_inventory_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_variant_inventory_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.home': {
@@ -1229,6 +1331,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_home_controller').default['handle']>>>
     }
   }
   'admin.options.list': {
@@ -1241,6 +1344,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_option_definitions_list_query_validator').adminOptionDefinitionsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.view': {
@@ -1253,6 +1357,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_view_controller').default['handle']>>>
     }
   }
   'admin.options.edit': {
@@ -1265,6 +1370,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_edit_controller').default['handle']>>>
     }
   }
   'admin.options.store': {
@@ -1277,6 +1383,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_option_definition_store_validator').adminOptionDefinitionStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.update': {
@@ -1289,6 +1396,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_option_definition_update_validator').adminOptionDefinitionUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.bulk.archive.update': {
@@ -1301,6 +1409,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.archive': {
@@ -1313,6 +1422,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_archive_controller').default['handle']>>>
     }
   }
   'admin.options.unarchive': {
@@ -1325,6 +1435,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_unarchive_controller').default['handle']>>>
     }
   }
   'admin.options.import.sample': {
@@ -1337,6 +1448,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_import_sample_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_import_sample_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_import_sample_controller').default['handle']>>>
     }
   }
   'admin.options.import.store': {
@@ -1349,6 +1461,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_csv_import_store_validator').adminCsvImportStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_import_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.export': {
@@ -1361,6 +1474,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_options_export_query_validator').adminOptionsExportQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_export_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_options_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.values.store': {
@@ -1373,6 +1487,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_option_definition_value_store_validator').adminOptionDefinitionValueStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_option_values_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_option_values_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_option_values_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.values.update': {
@@ -1385,6 +1500,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_option_definition_value_update_validator').adminOptionDefinitionValueUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_option_values_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_option_values_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_option_values_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.options.values.delete': {
@@ -1397,6 +1513,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_option_values_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_option_values_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_option_values_delete_controller').default['handle']>>>
     }
   }
   'admin.product_types.home': {
@@ -1409,6 +1526,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_home_controller').default['handle']>>>
     }
   }
   'admin.product_types.list': {
@@ -1421,6 +1539,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_product_types_list_query_validator').adminProductTypesListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_types.store': {
@@ -1433,6 +1552,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_type_store_validator').adminProductTypeStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_types.update': {
@@ -1445,6 +1565,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_type_update_validator').adminProductTypeUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_types.bulk.archive.update': {
@@ -1457,6 +1578,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_types.archive': {
@@ -1469,6 +1591,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_archive_controller').default['handle']>>>
     }
   }
   'admin.product_types.unarchive': {
@@ -1481,6 +1604,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_unarchive_controller').default['handle']>>>
     }
   }
   'admin.product_types.import.sample': {
@@ -1493,6 +1617,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_import_sample_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_import_sample_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_import_sample_controller').default['handle']>>>
     }
   }
   'admin.product_types.import.store': {
@@ -1505,6 +1630,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_csv_import_store_validator').adminCsvImportStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_import_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_types.export': {
@@ -1517,6 +1643,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_product_types_export_query_validator').adminProductTypesExportQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_export_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_types_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_labels.home': {
@@ -1529,6 +1656,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_home_controller').default['handle']>>>
     }
   }
   'admin.product_labels.list': {
@@ -1541,6 +1669,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_product_labels_list_query_validator').adminProductLabelsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_labels.store': {
@@ -1553,6 +1682,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_label_store_validator').adminProductLabelStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_labels.update': {
@@ -1565,6 +1695,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_product_label_update_validator').adminProductLabelUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_labels.bulk.archive.update': {
@@ -1577,6 +1708,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.product_labels.archive': {
@@ -1589,6 +1721,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_archive_controller').default['handle']>>>
     }
   }
   'admin.product_labels.unarchive': {
@@ -1601,6 +1734,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_product_labels_unarchive_controller').default['handle']>>>
     }
   }
   'admin.media.home': {
@@ -1613,6 +1747,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_home_controller').default['handle']>>>
     }
   }
   'admin.media.list': {
@@ -1625,6 +1760,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_media_list_query_validator').adminMediaListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.media.store': {
@@ -1637,6 +1773,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_media_store_validator').adminMediaStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.media.delete': {
@@ -1649,6 +1786,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_media_delete_controller').default['handle']>>>
     }
   }
   'admin.vendors.home': {
@@ -1661,6 +1799,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_home_controller').default['handle']>>>
     }
   }
   'admin.vendors.list': {
@@ -1673,6 +1812,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_vendors_list_query_validator').adminVendorsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.vendors.store': {
@@ -1685,6 +1825,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_vendor_store_validator').adminVendorStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.vendors.update': {
@@ -1697,6 +1838,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_vendor_update_validator').adminVendorUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.vendors.image.store': {
@@ -1709,6 +1851,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_vendor_image_store_validator').adminVendorImageStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendor_image_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendor_image_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendor_image_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.vendors.image.delete': {
@@ -1721,6 +1864,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendor_image_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendor_image_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendor_image_delete_controller').default['handle']>>>
     }
   }
   'admin.vendors.bulk.archive.update': {
@@ -1733,6 +1877,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.vendors.archive': {
@@ -1745,6 +1890,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_archive_controller').default['handle']>>>
     }
   }
   'admin.vendors.unarchive': {
@@ -1757,6 +1903,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_unarchive_controller').default['handle']>>>
     }
   }
   'admin.vendors.import.sample': {
@@ -1769,6 +1916,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_import_sample_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_import_sample_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_import_sample_controller').default['handle']>>>
     }
   }
   'admin.vendors.import.store': {
@@ -1781,6 +1929,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_csv_import_store_validator').adminCsvImportStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_import_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.vendors.export': {
@@ -1793,6 +1942,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_vendors_export_query_validator').adminVendorsExportQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_export_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_vendors_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.locations.home': {
@@ -1805,6 +1955,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_home_controller').default['handle']>>>
     }
   }
   'admin.locations.list': {
@@ -1817,6 +1968,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_locations_list_query_validator').adminLocationsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.locations.store': {
@@ -1829,6 +1981,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_location_store_validator').adminLocationStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.locations.update': {
@@ -1841,6 +1994,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_location_update_validator').adminLocationUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.locations.bulk.archive.update': {
@@ -1853,6 +2007,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.locations.archive': {
@@ -1865,6 +2020,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_archive_controller').default['handle']>>>
     }
   }
   'admin.locations.unarchive': {
@@ -1877,6 +2033,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_unarchive_controller').default['handle']>>>
     }
   }
   'admin.locations.import.sample': {
@@ -1889,6 +2046,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_import_sample_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_import_sample_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_import_sample_controller').default['handle']>>>
     }
   }
   'admin.locations.import.store': {
@@ -1901,6 +2059,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_csv_import_store_validator').adminCsvImportStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_import_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_import_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.locations.export': {
@@ -1913,6 +2072,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_locations_export_query_validator').adminLocationsExportQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_export_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_locations_export_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.dashboard.view': {
@@ -1925,6 +2085,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_dashboard_view_query_validator').adminDashboardViewQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_dashboard_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_dashboard_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_dashboard_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.home': {
@@ -1937,6 +2098,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_home_controller').default['handle']>>>
     }
   }
   'admin.orders.list': {
@@ -1949,6 +2111,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_orders_list_query_validator').adminOrdersListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.show': {
@@ -1961,6 +2124,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_show_controller').default['handle']>>>
     }
   }
   'admin.orders.view': {
@@ -1973,6 +2137,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_view_controller').default['handle']>>>
     }
   }
   'admin.orders.activity.list': {
@@ -1985,6 +2150,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_order_activity_list_query_validator').adminOrderActivityListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_activity_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.variants.search': {
@@ -1997,6 +2163,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_order_variants_search_query_validator').adminOrderVariantsSearchQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_variants_search_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_variants_search_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_variants_search_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.drafts.home': {
@@ -2009,6 +2176,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_home_controller').default['handle']>>>
     }
   }
   'admin.orders.drafts.list': {
@@ -2021,6 +2189,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_draft_orders_list_query_validator').adminDraftOrdersListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.drafts.view': {
@@ -2033,6 +2202,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_view_controller').default['handle']>>>
     }
   }
   'admin.orders.returns.list': {
@@ -2045,6 +2215,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_returns_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_returns_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_returns_list_controller').default['handle']>>>
     }
   }
   'admin.orders.notes.list': {
@@ -2057,6 +2228,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_notes_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_notes_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_notes_list_controller').default['handle']>>>
     }
   }
   'admin.orders.payment_proof.image.view': {
@@ -2069,6 +2241,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_payment_proof_image_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_payment_proof_image_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_payment_proof_image_view_controller').default['handle']>>>
     }
   }
   'admin.orders.invoice.view': {
@@ -2081,6 +2254,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_invoice_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_invoice_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_invoice_view_controller').default['handle']>>>
     }
   }
   'admin.orders.receipt.view': {
@@ -2093,6 +2267,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_receipt_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_receipt_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_receipt_view_controller').default['handle']>>>
     }
   }
   'admin.orders.packing_slip.view': {
@@ -2105,6 +2280,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_packing_slip_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_packing_slip_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_packing_slip_view_controller').default['handle']>>>
     }
   }
   'admin.returns.home': {
@@ -2117,6 +2293,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_home_controller').default['handle']>>>
     }
   }
   'admin.returns.list': {
@@ -2129,6 +2306,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_returns_list_query_validator').adminReturnsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.drafts.create': {
@@ -2141,6 +2319,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_create_controller').default['handle']>>>
     }
   }
   'admin.orders.drafts.store': {
@@ -2153,6 +2332,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_draft_order_store_validator').adminDraftOrderStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.drafts.calculate': {
@@ -2165,6 +2345,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_draft_order_calculate_validator').adminDraftOrderCalculateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_calculate_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_calculate_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_calculate_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.drafts.edit': {
@@ -2177,6 +2358,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_edit_controller').default['handle']>>>
     }
   }
   'admin.orders.drafts.update': {
@@ -2189,6 +2371,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_draft_order_update_validator').adminDraftOrderUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.drafts.complete': {
@@ -2201,6 +2384,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_draft_order_complete_validator').adminDraftOrderCompleteValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_complete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_complete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_complete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.update': {
@@ -2213,6 +2397,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_order_update_validator').adminOrderUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.fulfillments.store': {
@@ -2225,6 +2410,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_fulfillment_store_validator').adminFulfillmentStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_fulfillments_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_fulfillments_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_fulfillments_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.fulfillment_status.update': {
@@ -2237,6 +2423,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_order_fulfillment_status_update_validator').adminOrderFulfillmentStatusUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_fulfillment_status_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_fulfillment_status_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_fulfillment_status_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.fulfillments.update': {
@@ -2249,6 +2436,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_fulfillment_tracking_update_validator').adminFulfillmentTrackingUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_fulfillments_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_fulfillments_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_fulfillments_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.fulfillments.cancel.update': {
@@ -2261,6 +2449,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_fulfillments_cancel_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_fulfillments_cancel_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_fulfillments_cancel_controller').default['handle']>>>
     }
   }
   'admin.orders.returns.store': {
@@ -2273,6 +2462,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_return_store_validator').adminReturnStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_returns_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_returns_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_returns_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.notes.store': {
@@ -2285,6 +2475,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_order_note_store_validator').adminOrderNoteStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_notes_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_notes_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_notes_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.payment_proof.review.update': {
@@ -2297,6 +2488,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_order_payment_proof_review_validator').adminOrderPaymentProofReviewValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_payment_proof_review_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_payment_proof_review_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_payment_proof_review_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.returns.approve.update': {
@@ -2309,6 +2501,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_return_approve_validator').adminReturnApproveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_approve_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_approve_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_approve_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.returns.decline.update': {
@@ -2321,6 +2514,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_return_decline_validator').adminReturnDeclineValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_decline_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_decline_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_decline_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.returns.receive.update': {
@@ -2333,6 +2527,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_return_receive_validator').adminReturnReceiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_receive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_receive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_receive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.returns.cancel.update': {
@@ -2345,6 +2540,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_cancel_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_cancel_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_returns_cancel_controller').default['handle']>>>
     }
   }
   'admin.orders.refunds.calculate': {
@@ -2357,6 +2553,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_order_refund_calculate_validator').adminOrderRefundCalculateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_refunds_calculate_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_refunds_calculate_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_refunds_calculate_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.refunds.store': {
@@ -2369,6 +2566,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_order_refund_store_validator').adminOrderRefundStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_refunds_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_refunds_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_order_refunds_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.cancel': {
@@ -2381,6 +2579,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_order_cancel_validator').adminOrderCancelValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_cancel_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_cancel_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_cancel_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.drafts.delete': {
@@ -2393,6 +2592,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_draft_orders_delete_controller').default['handle']>>>
     }
   }
   'admin.orders.bulk.archive.update': {
@@ -2405,6 +2605,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.orders.archive': {
@@ -2417,6 +2618,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_archive_controller').default['handle']>>>
     }
   }
   'admin.orders.unarchive': {
@@ -2429,6 +2631,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_orders_unarchive_controller').default['handle']>>>
     }
   }
   'admin.discounts.home': {
@@ -2441,6 +2644,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_home_controller').default['handle']>>>
     }
   }
   'admin.discounts.list': {
@@ -2453,6 +2657,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_discounts_list_query_validator').adminDiscountsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.discounts.view': {
@@ -2465,6 +2670,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_view_controller').default['handle']>>>
     }
   }
   'admin.discounts.create': {
@@ -2477,6 +2683,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_create_controller').default['handle']>>>
     }
   }
   'admin.discounts.store': {
@@ -2489,6 +2696,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_discount_store_validator').adminDiscountStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.discounts.edit': {
@@ -2501,6 +2709,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_edit_controller').default['handle']>>>
     }
   }
   'admin.discounts.update': {
@@ -2513,6 +2722,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_discount_update_validator').adminDiscountUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.discounts.bulk.archive.update': {
@@ -2525,6 +2735,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.discounts.archive': {
@@ -2537,6 +2748,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_archive_controller').default['handle']>>>
     }
   }
   'admin.discounts.unarchive': {
@@ -2549,6 +2761,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_discounts_unarchive_controller').default['handle']>>>
     }
   }
   'admin.store_settings.home': {
@@ -2561,6 +2774,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_home_controller').default['handle']>>>
     }
   }
   'admin.store_settings.view': {
@@ -2573,6 +2787,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_view_controller').default['handle']>>>
     }
   }
   'admin.store_settings.business.update': {
@@ -2585,6 +2800,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_store_settings_business_update_validator').adminStoreSettingsBusinessUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_business_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_business_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_business_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.store_settings.contact.update': {
@@ -2597,6 +2813,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_store_settings_contact_update_validator').adminStoreSettingsContactUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_contact_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_contact_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_contact_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.store_settings.address.update': {
@@ -2609,6 +2826,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_store_settings_address_update_validator').adminStoreSettingsAddressUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_address_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_address_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_address_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.store_settings.defaults.update': {
@@ -2621,6 +2839,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_store_settings_defaults_update_validator').adminStoreSettingsDefaultsUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_defaults_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_defaults_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_defaults_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.store_settings.notifications.update': {
@@ -2633,6 +2852,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_store_settings_notifications_update_validator').adminStoreSettingsNotificationsUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_notifications_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_notifications_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_notifications_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.store_settings.checkout.update': {
@@ -2645,6 +2865,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_store_settings_checkout_update_validator').adminStoreSettingsCheckoutUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_checkout_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_checkout_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_store_settings_checkout_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.maintenance.view': {
@@ -2657,6 +2878,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_maintenance_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_maintenance_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_maintenance_view_controller').default['handle']>>>
     }
   }
   'admin.maintenance.update': {
@@ -2669,6 +2891,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_maintenance_update_validator').adminMaintenanceUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_maintenance_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_maintenance_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_maintenance_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.emails.home': {
@@ -2681,6 +2904,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_home_controller').default['handle']>>>
     }
   }
   'admin.emails.list': {
@@ -2693,6 +2917,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_emails_list_query_validator').adminEmailsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.emails.show': {
@@ -2705,6 +2930,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_show_controller').default['handle']>>>
     }
   }
   'admin.emails.view': {
@@ -2717,6 +2943,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_view_controller').default['handle']>>>
     }
   }
   'admin.emails.resend.store': {
@@ -2729,6 +2956,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_email_resend_validator').adminEmailResendValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_resend_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_resend_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_emails_resend_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.support.tickets.home': {
@@ -2741,6 +2969,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_home_controller').default['handle']>>>
     }
   }
   'admin.support.tickets.list': {
@@ -2753,6 +2982,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_support_tickets_list_query_validator').adminSupportTicketsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.support.tickets.open_count.view': {
@@ -2765,6 +2995,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_open_count_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_open_count_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_open_count_controller').default['handle']>>>
     }
   }
   'admin.support.tickets.assignees.list': {
@@ -2777,6 +3008,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_assignees_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_assignees_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_assignees_list_controller').default['handle']>>>
     }
   }
   'admin.support.tickets.show': {
@@ -2789,6 +3021,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_show_controller').default['handle']>>>
     }
   }
   'admin.support.tickets.view': {
@@ -2801,6 +3034,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_view_controller').default['handle']>>>
     }
   }
   'admin.support.tickets.bulk.status.update': {
@@ -2813,6 +3047,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_support_tickets_bulk_status_validator').adminSupportTicketsBulkStatusValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_bulk_status_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.support.tickets.messages.store': {
@@ -2825,6 +3060,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_support_ticket_message_store_validator').adminSupportTicketMessageStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_ticket_messages_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_ticket_messages_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_ticket_messages_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.support.tickets.update': {
@@ -2837,6 +3073,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_support_ticket_update_validator').adminSupportTicketUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_support_tickets_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_articles.home': {
@@ -2849,6 +3086,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_home_controller').default['handle']>>>
     }
   }
   'admin.help_articles.list': {
@@ -2861,6 +3099,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_help_articles_list_query_validator').adminHelpArticlesListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_articles.options.list': {
@@ -2873,6 +3112,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_options_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_options_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_options_controller').default['handle']>>>
     }
   }
   'admin.help_articles.view': {
@@ -2885,6 +3125,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_view_controller').default['handle']>>>
     }
   }
   'admin.help_categories.home': {
@@ -2897,6 +3138,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_home_controller').default['handle']>>>
     }
   }
   'admin.help_categories.list': {
@@ -2909,6 +3151,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_help_categories_list_query_validator').adminHelpCategoriesListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_categories.options.list': {
@@ -2921,6 +3164,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_options_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_options_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_options_controller').default['handle']>>>
     }
   }
   'admin.help_categories.view': {
@@ -2933,6 +3177,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_view_controller').default['handle']>>>
     }
   }
   'admin.help_articles.preview.store': {
@@ -2945,6 +3190,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_help_article_preview_validator').adminHelpArticlePreviewValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_preview_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_preview_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_preview_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_articles.create': {
@@ -2957,6 +3203,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_create_controller').default['handle']>>>
     }
   }
   'admin.help_articles.store': {
@@ -2969,6 +3216,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_help_article_store_validator').adminHelpArticleStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_categories.store': {
@@ -2981,6 +3229,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_help_category_store_validator').adminHelpCategoryStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_articles.bulk.status.update': {
@@ -2993,6 +3242,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_status_validator').adminBulkStatusValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_bulk_status_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_bulk_status_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_articles.edit': {
@@ -3005,6 +3255,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_edit_controller').default['handle']>>>
     }
   }
   'admin.help_articles.update': {
@@ -3017,6 +3268,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_help_article_update_validator').adminHelpArticleUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_categories.update': {
@@ -3029,6 +3281,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_help_category_update_validator').adminHelpCategoryUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_articles.bulk.archive.update': {
@@ -3041,6 +3294,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_articles.archive': {
@@ -3053,6 +3307,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_archive_controller').default['handle']>>>
     }
   }
   'admin.help_articles.unarchive': {
@@ -3065,6 +3320,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_articles_unarchive_controller').default['handle']>>>
     }
   }
   'admin.help_categories.bulk.archive.update': {
@@ -3077,6 +3333,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.help_categories.archive': {
@@ -3089,6 +3346,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_archive_controller').default['handle']>>>
     }
   }
   'admin.help_categories.unarchive': {
@@ -3101,6 +3359,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_help_categories_unarchive_controller').default['handle']>>>
     }
   }
   'admin.notifications.list': {
@@ -3113,6 +3372,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_notifications_list_query_validator').adminNotificationsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.notifications.seen.update': {
@@ -3125,6 +3385,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_seen_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_seen_update_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_seen_update_controller').default['handle']>>>
     }
   }
   'admin.notifications.read_all.update': {
@@ -3137,6 +3398,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_read_all_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_read_all_update_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_read_all_update_controller').default['handle']>>>
     }
   }
   'admin.notifications.read.update': {
@@ -3149,6 +3411,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_read_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_read_update_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_notifications_read_update_controller').default['handle']>>>
     }
   }
   'admin.events.home': {
@@ -3161,6 +3424,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_home_controller').default['handle']>>>
     }
   }
   'admin.events.list': {
@@ -3173,6 +3437,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_events_list_query_validator').adminEventsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.events.view': {
@@ -3185,6 +3450,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_view_controller').default['handle']>>>
     }
   }
   'admin.events.retry_failed.store': {
@@ -3197,6 +3463,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_retry_failed_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_retry_failed_store_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_retry_failed_store_controller').default['handle']>>>
     }
   }
   'admin.events.retry.store': {
@@ -3209,6 +3476,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_retry_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_retry_store_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_events_retry_store_controller').default['handle']>>>
     }
   }
   'admin.payments.home': {
@@ -3221,6 +3489,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_home_controller').default['handle']>>>
     }
   }
   'admin.payments.list': {
@@ -3233,6 +3502,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_list_controller').default['handle']>>>
     }
   }
   'admin.payments.markets.list': {
@@ -3245,6 +3515,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_markets_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_markets_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_markets_list_controller').default['handle']>>>
     }
   }
   'admin.payments.bank_transfer.view': {
@@ -3257,6 +3528,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_bank_transfer_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_bank_transfer_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_bank_transfer_view_controller').default['handle']>>>
     }
   }
   'admin.payments.stripe.view': {
@@ -3269,6 +3541,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_stripe_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_stripe_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_stripe_view_controller').default['handle']>>>
     }
   }
   'admin.payments.poli.view': {
@@ -3281,6 +3554,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_poli_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_poli_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_poli_view_controller').default['handle']>>>
     }
   }
   'admin.payments.bank_transfer.update': {
@@ -3293,6 +3567,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_payment_bank_transfer_update_validator').adminPaymentBankTransferUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_bank_transfer_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_bank_transfer_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_bank_transfer_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.payments.stripe.update': {
@@ -3305,6 +3580,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_payment_stripe_update_validator').adminPaymentStripeUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_stripe_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_stripe_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_stripe_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.payments.poli.update': {
@@ -3317,6 +3593,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_payment_poli_update_validator').adminPaymentPoliUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_poli_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_poli_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_payments_poli_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_theme.home': {
@@ -3329,6 +3606,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_theme_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_theme_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_theme_home_controller').default['handle']>>>
     }
   }
   'admin.storefront_theme.view': {
@@ -3341,6 +3619,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_theme_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_theme_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_theme_view_controller').default['handle']>>>
     }
   }
   'admin.storefront_menu.home': {
@@ -3353,6 +3632,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_home_controller').default['handle']>>>
     }
   }
   'admin.storefront_menu.list': {
@@ -3365,6 +3645,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_list_controller').default['handle']>>>
     }
   }
   'admin.storefront_menu.collections': {
@@ -3377,6 +3658,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_collections_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_collections_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_collections_controller').default['handle']>>>
     }
   }
   'admin.storefront_menu.pages': {
@@ -3389,6 +3671,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_pages_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_pages_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_pages_controller').default['handle']>>>
     }
   }
   'admin.storefront_content.home': {
@@ -3401,6 +3684,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_content_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_content_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_content_home_controller').default['handle']>>>
     }
   }
   'admin.storefront_promo_banners.list': {
@@ -3413,6 +3697,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_list_controller').default['handle']>>>
     }
   }
   'admin.storefront_features.list': {
@@ -3425,6 +3710,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_features_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_features_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_features_list_controller').default['handle']>>>
     }
   }
   'admin.storefront_featured_reviews.list': {
@@ -3437,6 +3723,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_featured_reviews_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_featured_reviews_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_featured_reviews_list_controller').default['handle']>>>
     }
   }
   'admin.storefront_menu.store': {
@@ -3449,6 +3736,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_menu_item_store_validator').adminStorefrontMenuItemStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_promo_banners.store': {
@@ -3461,6 +3749,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_promo_banner_store_validator').adminStorefrontPromoBannerStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_theme.update': {
@@ -3473,6 +3762,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_theme_update_validator').adminStorefrontThemeUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_theme_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_theme_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_theme_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_theme.brand.update': {
@@ -3485,6 +3775,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_brand_update_validator').adminStorefrontBrandUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_brand_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_brand_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_brand_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_menu.reorder': {
@@ -3497,6 +3788,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_menu_reorder_validator').adminStorefrontMenuReorderValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_reorder_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_reorder_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_reorder_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_menu.update': {
@@ -3509,6 +3801,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_menu_item_update_validator').adminStorefrontMenuItemUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_content.update': {
@@ -3521,6 +3814,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_content_update_validator').adminStorefrontContentUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_content_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_content_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_content_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_promo_banners.reorder': {
@@ -3533,6 +3827,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_promo_banner_reorder_validator').adminStorefrontPromoBannerReorderValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_reorder_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_reorder_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_reorder_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_promo_banners.update': {
@@ -3545,6 +3840,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_promo_banner_update_validator').adminStorefrontPromoBannerUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_features.update': {
@@ -3557,6 +3853,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_features_update_validator').adminStorefrontFeaturesUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_features_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_features_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_features_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_theme.logo.store': {
@@ -3569,6 +3866,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_logo_store_validator').adminStorefrontLogoStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_logo_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_logo_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_logo_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_theme.logo.delete': {
@@ -3581,6 +3879,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_logo_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_logo_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_logo_delete_controller').default['handle']>>>
     }
   }
   'admin.storefront_theme.favicon.store': {
@@ -3593,6 +3892,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_favicon_store_validator').adminStorefrontFaviconStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_favicon_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_favicon_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_favicon_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_theme.favicon.delete': {
@@ -3605,6 +3905,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_favicon_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_favicon_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_favicon_delete_controller').default['handle']>>>
     }
   }
   'admin.storefront_promo_banners.image.store': {
@@ -3617,6 +3918,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_storefront_promo_banner_image_store_validator').adminStorefrontPromoBannerImageStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banner_image_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banner_image_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banner_image_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_promo_banners.image.delete': {
@@ -3629,6 +3931,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banner_image_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banner_image_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banner_image_delete_controller').default['handle']>>>
     }
   }
   'admin.storefront_menu.delete': {
@@ -3641,6 +3944,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_menu_delete_controller').default['handle']>>>
     }
   }
   'admin.storefront_promo_banners.delete': {
@@ -3653,6 +3957,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_storefront_promo_banners_delete_controller').default['handle']>>>
     }
   }
   'admin.plugins.home': {
@@ -3665,6 +3970,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_home_controller').default['handle']>>>
     }
   }
   'admin.plugins.list': {
@@ -3677,6 +3983,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_list_controller').default['handle']>>>
     }
   }
   'admin.plugins.nav': {
@@ -3689,6 +3996,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_nav_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_nav_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_nav_list_controller').default['handle']>>>
     }
   }
   'admin.plugins.install': {
@@ -3701,6 +4009,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_plugins_install_validator').adminPluginsInstallValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_install_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_install_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_install_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.plugins.uninstall': {
@@ -3713,6 +4022,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_plugins_install_validator').adminPluginsInstallValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_uninstall_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_uninstall_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_plugins_uninstall_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.home': {
@@ -3725,6 +4035,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_home_controller').default['handle']>>>
     }
   }
   'admin.themes.list': {
@@ -3737,6 +4048,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_list_controller').default['handle']>>>
     }
   }
   'admin.themes.preview': {
@@ -3749,6 +4061,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_theme_validators').adminThemePreviewValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_preview_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_preview_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_preview_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.download': {
@@ -3761,6 +4074,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_download_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_download_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_download_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.share': {
@@ -3773,6 +4087,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_share_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_share_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_share_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.store': {
@@ -3785,6 +4100,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.duplicate': {
@@ -3797,6 +4113,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_duplicate_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_duplicate_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_duplicate_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.update': {
@@ -3809,6 +4126,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeRenameValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.publish': {
@@ -3821,6 +4139,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_publish_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_publish_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_publish_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.unpublish': {
@@ -3833,6 +4152,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_unpublish_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_unpublish_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_unpublish_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.editor.home': {
@@ -3845,6 +4165,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_home_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_home_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.editor.data': {
@@ -3857,6 +4178,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_data_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_data_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_data_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.editor.source': {
@@ -3869,6 +4191,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>|InferInput<(typeof import('#validators/admin_theme_validators').adminThemeEditorSourceValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_source_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_source_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_source_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.editor.source.update': {
@@ -3881,6 +4204,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeEditorSourceWriteValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_source_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_source_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_source_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.editor.exit': {
@@ -3893,6 +4217,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_exit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_exit_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_exit_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.editor.settings': {
@@ -3905,6 +4230,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeDraftSettingsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_draft_settings_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_draft_settings_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_draft_settings_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.editor.template': {
@@ -3917,6 +4243,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeDraftTemplateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_draft_template_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_draft_template_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_draft_template_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.editor.save': {
@@ -3929,6 +4256,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_save_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_save_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_save_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.editor.discard': {
@@ -3941,6 +4269,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_discard_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_discard_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_editor_discard_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.themes.delete': {
@@ -3953,6 +4282,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_theme_validators').adminThemeIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_themes_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.markets.home': {
@@ -3965,6 +4295,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_home_controller').default['handle']>>>
     }
   }
   'admin.markets.list': {
@@ -3977,6 +4308,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_markets_list_query_validator').adminMarketsListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.markets.view': {
@@ -3989,6 +4321,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_view_controller').default['handle']>>>
     }
   }
   'admin.markets.store': {
@@ -4001,6 +4334,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_market_store_validator').adminMarketStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.markets.edit': {
@@ -4013,6 +4347,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_edit_controller').default['handle']>>>
     }
   }
   'admin.markets.update': {
@@ -4025,6 +4360,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_market_update_validator').adminMarketUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.markets.bulk.archive.update': {
@@ -4037,6 +4373,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.markets.archive': {
@@ -4049,6 +4386,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_archive_controller').default['handle']>>>
     }
   }
   'admin.markets.unarchive': {
@@ -4061,6 +4399,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_markets_unarchive_controller').default['handle']>>>
     }
   }
   'admin.taxes.home': {
@@ -4073,6 +4412,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_home_controller').default['handle']>>>
     }
   }
   'admin.taxes.list': {
@@ -4085,6 +4425,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_tax_rates_list_query_validator').adminTaxRatesListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.taxes.store': {
@@ -4097,6 +4438,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_tax_rate_store_validator').adminTaxRateStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.taxes.update': {
@@ -4109,6 +4451,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_tax_rate_update_validator').adminTaxRateUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.taxes.bulk.archive.update': {
@@ -4121,6 +4464,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.taxes.archive': {
@@ -4133,6 +4477,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_archive_controller').default['handle']>>>
     }
   }
   'admin.taxes.unarchive': {
@@ -4145,6 +4490,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_taxes_unarchive_controller').default['handle']>>>
     }
   }
   'admin.shipping.home': {
@@ -4157,6 +4503,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_home_controller').default['handle']>>>
     }
   }
   'admin.shipping.list': {
@@ -4169,6 +4516,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_shipping_zones_list_query_validator').adminShippingZonesListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.shipping.markets.list': {
@@ -4181,6 +4529,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_pricing_markets_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_pricing_markets_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_pricing_markets_list_controller').default['handle']>>>
     }
   }
   'admin.shipping.regions.list': {
@@ -4193,6 +4542,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_regions_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_regions_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_regions_list_controller').default['handle']>>>
     }
   }
   'admin.shipping.market_countries.list': {
@@ -4205,6 +4555,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_market_countries_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_market_countries_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_market_countries_list_controller').default['handle']>>>
     }
   }
   'admin.shipping.view': {
@@ -4217,6 +4568,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_view_controller').default['handle']>>>
     }
   }
   'admin.shipping.store': {
@@ -4229,6 +4581,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_shipping_zone_store_validator').adminShippingZoneStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.shipping.edit': {
@@ -4241,6 +4594,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_edit_controller').default['handle']>>>
     }
   }
   'admin.shipping.update': {
@@ -4253,6 +4607,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_shipping_zone_update_validator').adminShippingZoneUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.shipping.rates.store': {
@@ -4265,6 +4620,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_shipping_rate_store_validator').adminShippingRateStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_rates_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_rates_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_rates_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.shipping.rates.update': {
@@ -4277,6 +4633,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_shipping_rate_params_validator').adminShippingRateParamsValidator)>|InferInput<(typeof import('#validators/admin_shipping_rate_update_validator').adminShippingRateUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_rates_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_rates_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_rates_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.shipping.rates.delete': {
@@ -4289,6 +4646,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_shipping_rate_params_validator').adminShippingRateParamsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_rates_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_rates_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_rates_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.shipping.bulk.archive.update': {
@@ -4301,6 +4659,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.shipping.archive': {
@@ -4313,6 +4672,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_archive_controller').default['handle']>>>
     }
   }
   'admin.shipping.unarchive': {
@@ -4325,6 +4685,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_shipping_unarchive_controller').default['handle']>>>
     }
   }
   'admin.customers.home': {
@@ -4337,6 +4698,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_home_controller').default['handle']>>>
     }
   }
   'admin.customers.list': {
@@ -4349,6 +4711,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_customers_list_query_validator').adminCustomersListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.view': {
@@ -4361,6 +4724,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_view_controller').default['handle']>>>
     }
   }
   'admin.customers.edit': {
@@ -4373,6 +4737,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_edit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_edit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_edit_controller').default['handle']>>>
     }
   }
   'admin.customers.activity.list': {
@@ -4385,6 +4750,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin_customer_activity_list_query_validator').adminCustomerActivityListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_activity_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.location_options.view': {
@@ -4397,6 +4763,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_location_options_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_location_options_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_location_options_view_controller').default['handle']>>>
     }
   }
   'admin.customers.filter_options.view': {
@@ -4409,6 +4776,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_filter_options_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_filter_options_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_filter_options_view_controller').default['handle']>>>
     }
   }
   'admin.customer_segments.list': {
@@ -4421,6 +4789,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_list_controller').default['handle']>>>
     }
   }
   'admin.customers.impersonation.store': {
@@ -4433,6 +4802,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_impersonation_store_validator').adminCustomerImpersonationStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_impersonation_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_impersonation_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_impersonation_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.create': {
@@ -4445,6 +4815,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_create_controller').default['handle']>>>
     }
   }
   'admin.customers.store': {
@@ -4457,6 +4828,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_store_validator').adminCustomerStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.update': {
@@ -4469,6 +4841,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_update_validator').adminCustomerUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.notes.update': {
@@ -4481,6 +4854,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_notes_update_validator').adminCustomerNotesUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_notes_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_notes_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_notes_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.marketing.update': {
@@ -4493,6 +4867,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_marketing_update_validator').adminCustomerMarketingUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_marketing_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_marketing_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_marketing_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customer_segments.store': {
@@ -4505,6 +4880,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_segment_store_validator').adminCustomerSegmentStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customer_segments.update': {
@@ -4517,6 +4893,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_segment_update_validator').adminCustomerSegmentUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customer_segments.delete': {
@@ -4529,6 +4906,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_segments_delete_controller').default['handle']>>>
     }
   }
   'admin.customers.addresses.store': {
@@ -4541,6 +4919,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_address_store_validator').adminCustomerAddressStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_addresses_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_addresses_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_addresses_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.addresses.update': {
@@ -4553,6 +4932,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_address_params_validator').adminCustomerAddressParamsValidator)>|InferInput<(typeof import('#validators/admin_customer_address_update_validator').adminCustomerAddressUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_addresses_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_addresses_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_addresses_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.addresses.delete': {
@@ -4565,6 +4945,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_customer_address_params_validator').adminCustomerAddressParamsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_addresses_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_addresses_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customer_addresses_delete_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.bulk.archive.update': {
@@ -4577,6 +4958,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_bulk_archive_validator').adminBulkArchiveValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_bulk_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_bulk_archive_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.customers.archive': {
@@ -4589,6 +4971,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_archive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_archive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_archive_controller').default['handle']>>>
     }
   }
   'admin.customers.unarchive': {
@@ -4601,6 +4984,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_unarchive_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_unarchive_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_customers_unarchive_controller').default['handle']>>>
     }
   }
   'admin.roles.store': {
@@ -4613,6 +4997,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_role_store_validator').adminRoleStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.roles.update': {
@@ -4625,6 +5010,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_role_update_validator').adminRoleUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.roles.delete': {
@@ -4637,6 +5023,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_roles_delete_controller').default['handle']>>>
     }
   }
   'admin.roles.permissions.update': {
@@ -4649,6 +5036,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin_role_permission_update_validator').adminRolePermissionUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_role_permissions_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_role_permissions_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_role_permissions_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.storefront_hero.home': {
@@ -4661,6 +5049,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.storefront_hero.list': {
@@ -4673,6 +5062,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.storefront_hero.store': {
@@ -4685,6 +5075,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.storefront_hero.reorder': {
@@ -4697,6 +5088,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.storefront_hero.update': {
@@ -4709,6 +5101,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.storefront_hero.image.store': {
@@ -4721,6 +5114,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.storefront_hero.image.delete': {
@@ -4733,6 +5127,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.storefront_hero.delete': {
@@ -4745,6 +5140,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.newsletter_subscribers.home': {
@@ -4757,6 +5153,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.newsletter_subscribers.list': {
@@ -4769,6 +5166,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'admin.newsletter_subscribers.bulk.subscription.update': {
@@ -4781,6 +5179,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'storefront.sitemap.view': {
@@ -4793,6 +5192,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_sitemap_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_sitemap_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_sitemap_show_controller').default['handle']>>>
     }
   }
   'storefront.robots.view': {
@@ -4805,6 +5205,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_robots_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_robots_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_robots_show_controller').default['handle']>>>
     }
   }
   'storefront.settings.view': {
@@ -4817,6 +5218,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_settings_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_settings_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_settings_view_controller').default['handle']>>>
     }
   }
   'storefront.theme.view': {
@@ -4829,6 +5231,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_theme_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_theme_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_theme_view_controller').default['handle']>>>
     }
   }
   'storefront.menu.list': {
@@ -4841,6 +5244,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_menu_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_menu_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_menu_list_controller').default['handle']>>>
     }
   }
   'storefront.plugins.list': {
@@ -4853,6 +5257,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_plugins_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_plugins_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_plugins_list_controller').default['handle']>>>
     }
   }
   'storefront.hero_slides.list': {
@@ -4865,6 +5270,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'storefront.newsletter.store': {
@@ -4877,6 +5283,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'storefront.maintenance.newsletter.store': {
@@ -4889,6 +5296,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'storefront.theme_assets.show': {
@@ -4901,6 +5309,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/theme_assets_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/theme_assets_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/theme_assets_show_controller').default['handle']>>>
     }
   }
   'storefront.theme_preview.exit': {
@@ -4913,6 +5322,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/theme_preview_exit_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/theme_preview_exit_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/theme_preview_exit_controller').default['handle']>>>
     }
   }
   'storefront.theme_preview.show': {
@@ -4925,6 +5335,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/theme_preview_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/theme_preview_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/theme_preview_show_controller').default['handle']>>>
     }
   }
   'storefront.home_content.view': {
@@ -4937,6 +5348,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_home_content_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_home_content_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_home_content_view_controller').default['handle']>>>
     }
   }
   'storefront.home.view': {
@@ -4949,6 +5361,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_home_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_home_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_home_view_controller').default['handle']>>>
     }
   }
   'storefront.collections.show': {
@@ -4961,6 +5374,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collections_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collections_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collections_show_controller').default['handle']>>>
     }
   }
   'storefront.catalog_token.view': {
@@ -4973,6 +5387,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_catalog_token_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_catalog_token_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_catalog_token_view_controller').default['handle']>>>
     }
   }
   'storefront.collections.view': {
@@ -4985,6 +5400,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collections_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collections_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collections_view_controller').default['handle']>>>
     }
   }
   'storefront.collections.products.list': {
@@ -4997,6 +5413,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/storefront_collection_products_query_validator').storefrontCollectionProductsQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collection_products_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collection_products_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collection_products_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.collections.filters.list': {
@@ -5009,6 +5426,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collection_filters_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collection_filters_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_collection_filters_list_controller').default['handle']>>>
     }
   }
   'storefront.pages.show': {
@@ -5021,6 +5439,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_pages_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_pages_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_pages_show_controller').default['handle']>>>
     }
   }
   'storefront.pages.view': {
@@ -5033,6 +5452,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_pages_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_pages_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_pages_view_controller').default['handle']>>>
     }
   }
   'storefront.policies.list': {
@@ -5045,6 +5465,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_policies_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_policies_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_policies_list_controller').default['handle']>>>
     }
   }
   'storefront.help.home': {
@@ -5057,6 +5478,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_home_controller').default['handle']>>>
     }
   }
   'storefront.help.categories.show': {
@@ -5069,6 +5491,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_categories_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_categories_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_categories_show_controller').default['handle']>>>
     }
   }
   'storefront.help.articles.show': {
@@ -5081,6 +5504,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_articles_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_articles_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_articles_show_controller').default['handle']>>>
     }
   }
   'storefront.help.categories.list': {
@@ -5093,6 +5517,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_categories_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_categories_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_categories_list_controller').default['handle']>>>
     }
   }
   'storefront.help.categories.view': {
@@ -5105,6 +5530,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_categories_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_categories_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_categories_view_controller').default['handle']>>>
     }
   }
   'storefront.help.articles.view': {
@@ -5117,6 +5543,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_articles_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_articles_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_articles_view_controller').default['handle']>>>
     }
   }
   'storefront.help.search.list': {
@@ -5129,6 +5556,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/storefront_help_search_query_validator').storefrontHelpSearchQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_search_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_search_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_help_search_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.products.show': {
@@ -5141,6 +5569,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_products_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_products_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_products_show_controller').default['handle']>>>
     }
   }
   'storefront.products.view': {
@@ -5153,6 +5582,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_products_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_products_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_products_view_controller').default['handle']>>>
     }
   }
   'storefront.products.reviews.list': {
@@ -5165,6 +5595,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/storefront_product_reviews_query_validator').storefrontProductReviewsQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_product_reviews_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_product_reviews_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_product_reviews_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.products.reviews.summary': {
@@ -5177,6 +5608,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_product_reviews_summary_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_product_reviews_summary_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_product_reviews_summary_controller').default['handle']>>>
     }
   }
   'storefront.search.list': {
@@ -5189,6 +5621,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/storefront_search_query_validator').storefrontSearchQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_search_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_search_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_search_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.session.view': {
@@ -5201,6 +5634,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_session_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_session_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_session_view_controller').default['handle']>>>
     }
   }
   'storefront.market.view': {
@@ -5213,6 +5647,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_market_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_market_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_market_view_controller').default['handle']>>>
     }
   }
   'storefront.market.update': {
@@ -5225,6 +5660,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/storefront_market_update_validator').storefrontMarketUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_market_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_market_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_market_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.cart.prices.update': {
@@ -5237,6 +5673,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/storefront_cart_prices_validator').storefrontCartPricesValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_cart_prices_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_cart_prices_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_cart_prices_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.analytics.events.store': {
@@ -5249,6 +5686,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/storefront_analytics_event_store_validator').storefrontAnalyticsEventStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_analytics_events_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_analytics_events_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_analytics_events_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.support.chat.view': {
@@ -5261,6 +5699,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/storefront_support_chat_query_validator').storefrontSupportChatQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_chat_ask_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_chat_ask_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_chat_ask_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.support.tickets.store': {
@@ -5273,6 +5712,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/storefront_support_ticket_store_validator').storefrontSupportTicketStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_tickets_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_tickets_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_tickets_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.support.tickets.show': {
@@ -5285,6 +5725,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_tickets_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_tickets_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_tickets_show_controller').default['handle']>>>
     }
   }
   'storefront.support.tickets.view': {
@@ -5297,6 +5738,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_tickets_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_tickets_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_tickets_view_controller').default['handle']>>>
     }
   }
   'storefront.support.tickets.messages.store': {
@@ -5309,6 +5751,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/support_ticket_reply_store_validator').supportTicketReplyStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_ticket_messages_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_ticket_messages_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_support_ticket_messages_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.brand.favicon.view': {
@@ -5321,6 +5764,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/brand_favicon_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/brand_favicon_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/brand_favicon_show_controller').default['handle']>>>
     }
   }
   'storefront.brand.manifest.view': {
@@ -5333,6 +5777,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/brand_manifest_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/brand_manifest_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/brand_manifest_show_controller').default['handle']>>>
     }
   }
   'storefront.places.autocomplete.list': {
@@ -5345,6 +5790,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/places_autocomplete_query_validator').placesAutocompleteQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/places_autocomplete_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/places_autocomplete_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/places_autocomplete_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.places.details.view': {
@@ -5357,6 +5803,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/places_details_query_validator').placesDetailsQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/places_details_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/places_details_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/places_details_view_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'stripe.webhook': {
@@ -5369,6 +5816,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/stripe_webhook_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/stripe_webhook_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/stripe_webhook_controller').default['handle']>>>
     }
   }
   'poli.nudge': {
@@ -5381,6 +5829,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/poli_nudge_validator').poliNudgeValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/poli_nudge_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/poli_nudge_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/poli_nudge_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.impersonation.delete': {
@@ -5393,6 +5842,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_impersonation_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_impersonation_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_impersonation_delete_controller').default['handle']>>>
     }
   }
   'storefront.checkout.home': {
@@ -5405,6 +5855,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_home_controller').default['handle']>>>
     }
   }
   'storefront.checkout.store': {
@@ -5417,6 +5868,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/checkout_store_validator').checkoutStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.checkout.quote': {
@@ -5429,6 +5881,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/checkout_quote_validator').checkoutQuoteValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_quote_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_quote_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_quote_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.checkout.addresses.list': {
@@ -5441,6 +5894,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_addresses_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_addresses_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_addresses_list_controller').default['handle']>>>
     }
   }
   'storefront.checkout.payment_methods.list': {
@@ -5453,6 +5907,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_payment_methods_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_payment_methods_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_payment_methods_list_controller').default['handle']>>>
     }
   }
   'storefront.checkout.show': {
@@ -5465,6 +5920,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/checkout_show_query_validator').checkoutShowQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_show_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_show_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.checkout.orders.view': {
@@ -5477,6 +5933,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_order_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_order_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_order_view_controller').default['handle']>>>
     }
   }
   'storefront.checkout.orders.invoice.view': {
@@ -5489,6 +5946,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_order_invoice_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_order_invoice_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_order_invoice_view_controller').default['handle']>>>
     }
   }
   'storefront.checkout.orders.receipt.view': {
@@ -5501,6 +5959,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_order_receipt_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_order_receipt_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_order_receipt_view_controller').default['handle']>>>
     }
   }
   'storefront.checkout.orders.payment.store': {
@@ -5513,6 +5972,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_payment_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_payment_store_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_payment_store_controller').default['handle']>>>
     }
   }
   'storefront.checkout.orders.stripe_return': {
@@ -5525,6 +5985,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/checkout_stripe_return_validator').checkoutStripeReturnValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_stripe_return_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_stripe_return_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_stripe_return_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'storefront.checkout.orders.poli_return': {
@@ -5537,6 +5998,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/checkout_poli_return_validator').checkoutPoliReturnValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_poli_return_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_poli_return_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/storefront/storefront_checkout_poli_return_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.registration.create': {
@@ -5549,6 +6011,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_create_controller').default['handle']>>>
     }
   }
   'customers.registration.store': {
@@ -5561,6 +6024,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customer_register_validator').customerRegisterValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.registration.verify.create': {
@@ -5573,6 +6037,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_create_controller').default['handle']>>>
     }
   }
   'customers.registration.verify.view': {
@@ -5585,6 +6050,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_view_controller').default['handle']>>>
     }
   }
   'customers.registration.verify.store': {
@@ -5597,6 +6063,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customer_verification_code_validator').customerVerificationCodeValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.registration.verify.resend.store': {
@@ -5609,6 +6076,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_resend_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_resend_store_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_registration_verify_resend_store_controller').default['handle']>>>
     }
   }
   'customers.session.create': {
@@ -5621,6 +6089,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_session_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_session_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_session_create_controller').default['handle']>>>
     }
   }
   'customers.session.store': {
@@ -5633,6 +6102,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customer_login_validator').customerLoginValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_session_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_session_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_session_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.social.redirect': {
@@ -5645,6 +6115,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/customer_social_redirect_validator').customerSocialRedirectValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_social_redirect_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_social_redirect_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_social_redirect_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.social.callback': {
@@ -5657,6 +6128,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/customer_social_provider_validator').customerSocialProviderValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_social_callback_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_social_callback_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_social_callback_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.password.forgot.create': {
@@ -5669,6 +6141,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_forgot_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_forgot_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_forgot_create_controller').default['handle']>>>
     }
   }
   'customers.password.forgot.store': {
@@ -5681,6 +6154,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customer_forgot_password_validator').customerForgotPasswordValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_forgot_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_forgot_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_forgot_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.password.reset.create': {
@@ -5693,6 +6167,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_create_controller').default['handle']>>>
     }
   }
   'customers.password.reset.view': {
@@ -5705,6 +6180,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_view_controller').default['handle']>>>
     }
   }
   'customers.password.reset.store': {
@@ -5717,6 +6193,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customer_reset_password_validator').customerResetPasswordValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.password.reset.resend.store': {
@@ -5729,6 +6206,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_resend_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_resend_store_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_password_reset_resend_store_controller').default['handle']>>>
     }
   }
   'customers.session.delete': {
@@ -5741,6 +6219,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_session_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_session_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_session_delete_controller').default['handle']>>>
     }
   }
   'customers.account.view': {
@@ -5753,6 +6232,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_view_controller').default['handle']>>>
     }
   }
   'customers.account.welcome.create': {
@@ -5765,6 +6245,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_welcome_create_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_welcome_create_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_welcome_create_controller').default['handle']>>>
     }
   }
   'customers.account.location.options.view': {
@@ -5777,6 +6258,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_location_options_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_location_options_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_location_options_view_controller').default['handle']>>>
     }
   }
   'customers.account.location.update': {
@@ -5789,6 +6271,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_account_location_update_validator').customersAccountLocationUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_location_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_location_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_location_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.wishlist.ids.view': {
@@ -5801,6 +6284,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_ids_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_ids_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_ids_view_controller').default['handle']>>>
     }
   }
   'customers.account.wishlist.store': {
@@ -5813,6 +6297,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_account_wishlist_store_validator').customersAccountWishlistStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.wishlist.delete': {
@@ -5825,6 +6310,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_delete_controller').default['handle']>>>
     }
   }
   'customers.account.home': {
@@ -5837,6 +6323,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_home_controller').default['handle']>>>
     }
   }
   'customers.account.orders.home': {
@@ -5849,6 +6336,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_home_controller').default['handle']>>>
     }
   }
   'customers.account.orders.list': {
@@ -5861,6 +6349,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/customers_account_orders_list_query_validator').customersAccountOrdersListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.orders.view': {
@@ -5873,6 +6362,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_view_controller').default['handle']>>>
     }
   }
   'customers.account.orders.show': {
@@ -5885,6 +6375,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_orders_show_controller').default['handle']>>>
     }
   }
   'customers.account.orders.returns.list': {
@@ -5897,6 +6388,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_returns_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_returns_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_returns_list_controller').default['handle']>>>
     }
   }
   'customers.account.orders.notes.list': {
@@ -5909,6 +6401,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_notes_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_notes_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_notes_list_controller').default['handle']>>>
     }
   }
   'customers.account.orders.notes.store': {
@@ -5921,6 +6414,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_order_note_reply_store_validator').customersOrderNoteReplyStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_notes_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_notes_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_notes_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.orders.returns.store': {
@@ -5933,6 +6427,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_order_return_store_validator').customersOrderReturnStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_returns_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_returns_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_returns_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.orders.payment_proof.store': {
@@ -5945,6 +6440,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_order_payment_proof_store_validator').customersOrderPaymentProofStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_payment_proof_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_payment_proof_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_payment_proof_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.orders.payment_proof.image.view': {
@@ -5957,6 +6453,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_payment_proof_image_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_payment_proof_image_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_payment_proof_image_view_controller').default['handle']>>>
     }
   }
   'customers.account.orders.invoice.view': {
@@ -5969,6 +6466,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_invoice_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_invoice_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_invoice_view_controller').default['handle']>>>
     }
   }
   'customers.account.orders.receipt.view': {
@@ -5981,6 +6479,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_receipt_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_receipt_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_order_receipt_view_controller').default['handle']>>>
     }
   }
   'customers.account.addresses.home': {
@@ -5993,6 +6492,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_home_controller').default['handle']>>>
     }
   }
   'customers.account.addresses.list': {
@@ -6005,6 +6505,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_list_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_list_controller').default['handle']>>>
     }
   }
   'customers.account.addresses.store': {
@@ -6017,6 +6518,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_account_address_store_validator').customersAccountAddressStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.addresses.update': {
@@ -6029,6 +6531,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_account_address_update_validator').customersAccountAddressUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.addresses.delete': {
@@ -6041,6 +6544,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_delete_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_delete_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_addresses_delete_controller').default['handle']>>>
     }
   }
   'customers.account.details.home': {
@@ -6053,6 +6557,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_details_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_details_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_details_home_controller').default['handle']>>>
     }
   }
   'customers.account.details.update': {
@@ -6065,6 +6570,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_account_details_update_validator').customersAccountDetailsUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_details_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_details_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_details_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.marketing.update': {
@@ -6077,6 +6583,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_account_marketing_update_validator').customersAccountMarketingUpdateValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_marketing_update_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_marketing_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_marketing_update_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.activity.home': {
@@ -6089,6 +6596,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_activity_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_activity_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_activity_home_controller').default['handle']>>>
     }
   }
   'customers.account.activity.list': {
@@ -6101,6 +6609,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/customers_account_activity_list_query_validator').customersAccountActivityListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_activity_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_activity_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.support.home': {
@@ -6113,6 +6622,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_home_controller').default['handle']>>>
     }
   }
   'customers.account.support.list': {
@@ -6125,6 +6635,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/customers_account_support_list_query_validator').customersAccountSupportListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.support.view': {
@@ -6137,6 +6648,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_view_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_view_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_view_controller').default['handle']>>>
     }
   }
   'customers.account.support.show': {
@@ -6149,6 +6661,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_show_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_show_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_show_controller').default['handle']>>>
     }
   }
   'customers.account.support.messages.store': {
@@ -6161,6 +6674,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/support_ticket_reply_store_validator').supportTicketReplyStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_messages_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_messages_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_support_messages_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.account.wishlist.home': {
@@ -6173,6 +6687,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_home_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_home_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_home_controller').default['handle']>>>
     }
   }
   'customers.account.wishlist.list': {
@@ -6185,6 +6700,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/customers_account_wishlist_list_query_validator').customersAccountWishlistListQueryValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_list_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_account_wishlist_list_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'customers.product_reviews.store': {
@@ -6197,6 +6713,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/customers_product_review_store_validator').customersProductReviewStoreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/customers/customers_product_reviews_store_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/customers/customers_product_reviews_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/customers/customers_product_reviews_store_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'event_stream': {
@@ -6209,6 +6726,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'subscribe': {
@@ -6221,6 +6739,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'unsubscribe': {
@@ -6233,6 +6752,31 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
+}
+
+export namespace Route {
+  export type Request<Name extends keyof typeof routes> = RouteWithRegistry.Request<typeof routes, Name>
+  export type Response<Name extends keyof typeof routes> = RouteWithRegistry.Response<typeof routes, Name>
+  export type Params<Name extends keyof typeof routes> = RouteWithRegistry.Params<typeof routes, Name>
+  export type Body<Name extends keyof typeof routes> = RouteWithRegistry.Body<typeof routes, Name>
+  export type Query<Name extends keyof typeof routes> = RouteWithRegistry.Query<typeof routes, Name>
+  export type Error<Name extends keyof typeof routes> = RouteWithRegistry.Error<typeof routes, Name>
+}
+
+export namespace Path {
+  export type Request<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Request<typeof routes, M, P>
+  export type Response<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Response<typeof routes, M, P>
+  export type Params<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Params<typeof routes, M, P>
+  export type Body<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Body<typeof routes, M, P>
+  export type Query<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Query<typeof routes, M, P>
+  export type Error<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Error<typeof routes, M, P>
 }

@@ -178,6 +178,8 @@ node ace generate:key
 
 `generate:key` writes `APP_KEY` into `.env`. The default database credentials in `.env.example` match the Docker containers. Set `APP_NAME` if you want a different store name.
 
+**Encrypted secrets (optional).** The app ships with `@foadonis/crypt`. To store secrets as `encrypted:…` in `.env` instead of plaintext, run `node ace crypt:init`, keep `.env.keys` local (it is gitignored), then `yarn env:encrypt-all` or `node ace env:encrypt` / `node ace env:decrypt`. See [docs/crypt.md](docs/crypt.md).
+
 Set `SETUP_TOKEN` to 32 or more random characters so you can create the first admin later (`yarn setup` does this for you):
 
 ```bash
@@ -299,10 +301,16 @@ node ace test functional           # functional tests only
 | Open a REPL with the app loaded                                                                    | `node ace repl`                                                          |
 | List every route and its name                                                                      | `node ace list:routes`                                                   |
 | Run a single test file                                                                             | `node ace test --files=tests/functional/admin/admin_locations.spec.ts`   |
+| Initialize Crypt keypair                                                                           | `node ace crypt:init`                                                    |
+| Encrypt secret values in `.env` (ports and compose keys stay plain)                                | `yarn env:encrypt-all`                                                 |
+| Decrypt every `encrypted:` value back to plaintext in `.env`                                       | `yarn env:decrypt-all`                                                 |
+| Encrypt / decrypt an env value                                                                     | `node ace env:encrypt KEY VALUE` / `node ace env:decrypt KEY`          |
 
 ## Troubleshooting
 
 **`E_MISSING_ENV_VALUE` or `Missing environment variable "APP_KEY"`.** Run `node ace generate:key`. If `.env` doesn't exist, copy it from `.env.example` first.
+
+**Docker / Podman errors like `invalid port number` parsing `encrypted:…`.** Compose reads `.env` without Crypt. Run `yarn env:decrypt-all` to restore plaintext, then `yarn env:encrypt-all` (it only encrypts secret keys, not ports or compose variables).
 
 **`ECONNREFUSED 127.0.0.1:5432` when starting the app or migrating.** PostgreSQL isn't running. Start Docker Desktop, then `yarn docker:up`, and check with `yarn docker:ps`.
 
