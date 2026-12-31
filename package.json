@@ -127,7 +127,7 @@
     "@foadonis/magnify": "^0.3.2",
     "@foadonis/maintenance": "^0.1.2",
     "@foadonis/shopkeeper": "^1.0.1",
-    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/inter": "^6.0.1",
     "@inertiajs/core": "^3.12.0",
     "@inertiajs/react": "^3.12.0",
     "@smastrom/react-rating": "^1.5.0",
